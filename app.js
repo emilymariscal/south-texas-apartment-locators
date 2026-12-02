@@ -1,6 +1,6 @@
 /* ===== EDIT THESE SETTINGS ===== */
 const CONFIG = {
-  JOTFORM_ID: "263357484772065",  // "956 Locating Leads" form
+  JOTFORM_ID: "263357484772065",  // Jotform lead form
   PHONE: "9569709700",            // digits only
   PHONE_DISPLAY: "(956) 970-9700",
   EMAIL: "emilymariscalrealtor@outlook.com",
@@ -31,6 +31,12 @@ const CONFIG = {
   $$(".area__link").forEach(a => a.addEventListener("click", () => {
     const box = $(`input[name="areas"][value="${a.dataset.area}"]`);
     if (box) box.checked = true;
+  }));
+
+  // "Any" type clears specific picks, and vice versa
+  $$('input[name="homeType"]').forEach(box => box.addEventListener("change", () => {
+    if (!box.checked) return;
+    $$('input[name="homeType"]').forEach(o => { if (o !== box && (box.dataset.any !== undefined || o.dataset.any !== undefined)) o.checked = false; });
   }));
 
   // quiz
@@ -72,6 +78,7 @@ const CONFIG = {
       }
     }
     if (n === 0 && !$$('input[name="areas"]:checked', step).length) msg = msg || "Pick at least one area (or \"Not sure yet\").";
+    if (n === 0 && !$$('input[name="homeType"]:checked', step).length) msg = msg || "Pick at least one type of place (or \"Any / Not sure yet\").";
     err.textContent = msg;
     return !msg;
   }
@@ -88,7 +95,7 @@ const CONFIG = {
       timestamp: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }),
       name: fd.get("name"), phone: fd.get("phone"), email: fd.get("email"),
       contactPref: fd.get("contactPref"),
-      areas: fd.getAll("areas").join(", "), moveDate: fd.get("moveDate"), homeType: fd.get("homeType"),
+      areas: fd.getAll("areas").join(", "), moveDate: fd.get("moveDate"), homeType: fd.getAll("homeType").join(", "),
       budget: fd.get("budget"), beds: fd.get("beds"), pets: fd.get("pets"),
       musts: fd.getAll("musts").join(", "), notes: fd.get("notes") || "",
       source: document.referrer || "direct"
