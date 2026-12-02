@@ -1,7 +1,6 @@
 /* ===== EDIT THESE SETTINGS ===== */
 const CONFIG = {
-  // Paste your Google Apps Script web app URL here (ends in /exec)
-  SHEET_URL: "",
+  JOTFORM_ID: "263357484772065",  // "956 Locating Leads" form
   PHONE: "9569709700",            // digits only
   PHONE_DISPLAY: "(956) 970-9700",
   EMAIL: "emilymariscalrealtor@outlook.com",
@@ -96,11 +95,14 @@ const CONFIG = {
     };
     submit.disabled = true; submit.textContent = "Sending…";
     try {
-      if (CONFIG.SHEET_URL) {
-        await fetch(CONFIG.SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
-      } else {
-        console.warn("SHEET_URL not set. Lead not saved:", data);
+      const map = { name: 2, phone: 3, email: 4, contactPref: 5, areas: 6, moveDate: 7, homeType: 8,
+        budget: 9, beds: 10, pets: 11, musts: 12, notes: 13, timestamp: 14, source: 15 };
+      const body = new URLSearchParams({ formID: CONFIG.JOTFORM_ID, simple_spc: `${CONFIG.JOTFORM_ID}-${CONFIG.JOTFORM_ID}` });
+      for (const [k, q] of Object.entries(map)) {
+        const sub = q === 13 ? `textarea${q - 2}` : `textbox${q - 2}`;
+        body.append(`q${q}_q${q}_${sub}`, data[k] || "");
       }
+      await fetch(`https://submit.jotform.com/submit/${CONFIG.JOTFORM_ID}`, { method: "POST", mode: "no-cors", body });
       form.classList.add("is-done");
       const done = $("#quizDone"); done.hidden = false; done.focus();
     } catch (x) {
