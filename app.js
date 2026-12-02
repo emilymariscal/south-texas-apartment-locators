@@ -2,10 +2,10 @@
 const CONFIG = {
   // Paste your Google Apps Script web app URL here (ends in /exec)
   SHEET_URL: "",
-  PHONE: "9560000000",            // digits only, e.g. 9565551234
-  PHONE_DISPLAY: "(956) 000-0000",
-  EMAIL: "hello@956locating.com",
-  LICENSE: "000000"               // TREC license number
+  PHONE: "9569709700",            // digits only
+  PHONE_DISPLAY: "(956) 970-9700",
+  EMAIL: "emilymariscalrealtor@outlook.com",
+  LICENSE: "736596"               // TREC license number
 };
 /* =============================== */
 
