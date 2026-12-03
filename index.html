@@ -31,62 +31,27 @@
       <a href="#who">Who I help</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#find" class="btn btn--primary btn--sm">Find my place</a>
+    <a href="#quiz" class="btn btn--primary btn--sm">Find my place</a>
   </div>
 </header>
 
 <main id="main">
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="find">
     <img class="hero__img" src="img/hero-fourplex.webp" alt="Modern two-story fourplex with palm trees at golden hour" width="1672" height="941" fetchpriority="high">
     <div class="hero__shade"></div>
-    <div class="wrap hero__content">
-      <p class="eyebrow eyebrow--light">Rio Grande Valley apartment locator</p>
-      <h1>Your next place in the 956, found for you.</h1>
-      <p class="hero__lede">Tell me your budget, move date and must-haves. I'll send you a short list of apartments and rentals that actually fit, from McAllen to Brownsville. No cost to you.</p>
-      <div class="hero__ctas">
-        <a href="#find" class="btn btn--primary">Get my free list</a>
-        <a href="#how" class="btn btn--ghost">How it works</a>
+    <div class="wrap hero__content hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow eyebrow--light">Rio Grande Valley apartment locator</p>
+        <h1>Your next place in the 956, found for you.</h1>
+        <p class="hero__lede">Answer a few quick questions and I'll send you a short list of homes, apartments, townhomes and condos that actually fit, from McAllen to Brownsville. No cost to you.</p>
+        <ul class="hero__facts" role="list">
+          <li><strong>Free</strong> for renters</li>
+          <li><strong>Local</strong> to the Valley</li>
+          <li><strong>Options</strong> within 24 hours</li>
+          <li><strong>No spam, ever.</strong> Your info is only used to help with your search.</li>
+        </ul>
       </div>
-      <ul class="hero__facts" role="list">
-        <li><strong>Free</strong> for renters</li>
-        <li><strong>Local</strong> to the Valley</li>
-        <li><strong>Options</strong> within 24 hours</li>
-        <li><strong>No spam, ever.</strong> Your info is only used to help with your search.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- HOW -->
-  <section class="how" id="how">
-    <div class="wrap how__grid">
-      <div class="how__intro">
-        <p class="eyebrow">How it works</p>
-        <h2>Skip the weekend of driving around and calling leasing offices.</h2>
-        <p>Apartment hunting in the Valley usually means outdated listings, unanswered calls and surprise fees. I do the legwork, so you only tour places worth your time.</p>
-      </div>
-      <ol class="steps" role="list">
-        <li><span class="steps__n">01</span><div><h3>Tell me what you need</h3><p>Two minutes: budget, bedrooms, area, move date, pets. That's it.</p></div></li>
-        <li><span class="steps__n">02</span><div><h3>Get a short list</h3><p>I check current availability, then send you options that match.</p></div></li>
-        <li><span class="steps__n">03</span><div><h3>Tour and apply</h3><p>I help set up tours, compare move-in costs and keep your application moving.</p></div></li>
-        <li><span class="steps__n">04</span><div><h3>Move in</h3><p>Need help with utilities, internet or movers? I'll point you to the right people.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- LEAD FORM -->
-  <section class="find" id="find">
-    <div class="wrap find__grid">
-      <div class="find__side">
-        <p class="eyebrow eyebrow--light">Free apartment search</p>
-        <h2>Let's find your place.</h2>
-        <p>Answer a few quick questions. I'll personally reach out with matching options, usually the same day.</p>
-        <figure class="find__photo">
-          <img src="img/keys.webp" alt="Apartment keys being handed over" width="1536" height="1024" loading="lazy" decoding="async">
-        </figure>
-        <p class="find__note">Your info is only used to help with your search. No spam, ever.</p>
-      </div>
-
       <form class="quiz" id="quiz" novalidate>
         <div class="quiz__progress" aria-hidden="true"><span id="quizBar"></span></div>
         <p class="quiz__count" id="quizCount" aria-live="polite">Step 1 of 3</p>
@@ -232,6 +197,24 @@
     </div>
   </section>
 
+  <!-- HOW -->
+  <section class="how" id="how">
+    <div class="wrap how__grid">
+      <div class="how__intro">
+        <p class="eyebrow">How it works</p>
+        <h2>Skip the weekend of driving around and calling leasing offices.</h2>
+        <p>Apartment hunting in the Valley usually means outdated listings, unanswered calls and surprise fees. I do the legwork, so you only tour places worth your time.</p>
+      </div>
+      <ol class="steps" role="list">
+        <li><span class="steps__n">01</span><div><h3>Tell me what you need</h3><p>Two minutes: budget, bedrooms, area, move date, pets. That's it.</p></div></li>
+        <li><span class="steps__n">02</span><div><h3>Get a short list</h3><p>I check current availability, then send you options that match.</p></div></li>
+        <li><span class="steps__n">03</span><div><h3>Tour and apply</h3><p>I help set up tours, compare move-in costs and keep your application moving.</p></div></li>
+        <li><span class="steps__n">04</span><div><h3>Move in</h3><p>Need help with utilities, internet or movers? I'll point you to the right people.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+
   <!-- AREAS -->
   <section class="areas" id="areas">
     <div class="wrap">
@@ -245,15 +228,15 @@
           <div class="area__body">
             <h3>McAllen</h3>
             <p>Newer communities near shopping, dining and the medical district. Great for professionals who want amenities and an easy commute.</p>
-            <a href="#find" class="area__link" data-area="McAllen">Find McAllen rentals</a>
+            <a href="#quiz" class="area__link" data-area="McAllen">Find McAllen rentals</a>
           </div>
         </article>
-        <article class="area"><h3>Edinburg</h3><p>Close to UTRGV and major hospitals. Popular with students, faculty and healthcare workers.</p><a href="#find" class="area__link" data-area="Edinburg">Find Edinburg rentals</a></article>
-        <article class="area"><h3>Mission</h3><p>Quieter neighborhoods and family-friendly homes on the west side of the Valley.</p><a href="#find" class="area__link" data-area="Mission">Find Mission rentals</a></article>
-        <article class="area"><h3>Pharr / San Juan</h3><p>Central location with quick access to the expressway and everything in between.</p><a href="#find" class="area__link" data-area="Pharr / San Juan">Find Pharr rentals</a></article>
-        <article class="area"><h3>Weslaco</h3><p>Mid-Valley value, with an easy drive to both McAllen and Harlingen.</p><a href="#find" class="area__link" data-area="Weslaco">Find Weslaco rentals</a></article>
-        <article class="area"><h3>Harlingen</h3><p>Established neighborhoods, the airport and a slower pace near the coast.</p><a href="#find" class="area__link" data-area="Harlingen">Find Harlingen rentals</a></article>
-        <article class="area"><h3>Brownsville</h3><p>A growing job market and coastal access, with options for new arrivals.</p><a href="#find" class="area__link" data-area="Brownsville">Find Brownsville rentals</a></article>
+        <article class="area"><h3>Edinburg</h3><p>Close to UTRGV and major hospitals. Popular with students, faculty and healthcare workers.</p><a href="#quiz" class="area__link" data-area="Edinburg">Find Edinburg rentals</a></article>
+        <article class="area"><h3>Mission</h3><p>Quieter neighborhoods and family-friendly homes on the west side of the Valley.</p><a href="#quiz" class="area__link" data-area="Mission">Find Mission rentals</a></article>
+        <article class="area"><h3>Pharr / San Juan</h3><p>Central location with quick access to the expressway and everything in between.</p><a href="#quiz" class="area__link" data-area="Pharr / San Juan">Find Pharr rentals</a></article>
+        <article class="area"><h3>Weslaco</h3><p>Mid-Valley value, with an easy drive to both McAllen and Harlingen.</p><a href="#quiz" class="area__link" data-area="Weslaco">Find Weslaco rentals</a></article>
+        <article class="area"><h3>Harlingen</h3><p>Established neighborhoods, the airport and a slower pace near the coast.</p><a href="#quiz" class="area__link" data-area="Harlingen">Find Harlingen rentals</a></article>
+        <article class="area"><h3>Brownsville</h3><p>A growing job market and coastal access, with options for new arrivals.</p><a href="#quiz" class="area__link" data-area="Brownsville">Find Brownsville rentals</a></article>
       </div>
     </div>
   </section>
@@ -286,7 +269,7 @@
       <blockquote>“I live and work in the Valley, and I know how frustrating a rental search can be. My job is to make your move simple, honest and fast.”</blockquote>
       <p class="about__sig">Emily Mariscal <span>Your Rio Grande Valley rental locator</span></p>
       <div class="about__ctas">
-        <a href="#find" class="btn btn--primary">Start my search</a>
+        <a href="#quiz" class="btn btn--primary">Start my search</a>
         <a href="#" class="btn btn--ghost" data-phone-link>Call or text</a>
       </div>
     </div>
@@ -315,7 +298,7 @@
   <section class="final">
     <div class="wrap final__inner">
       <h2>Moving soon? Let's get you a short list.</h2>
-      <a href="#find" class="btn btn--primary">Get my free list</a>
+      <a href="#quiz" class="btn btn--primary">Get my free list</a>
     </div>
   </section>
 </main>
