@@ -28,15 +28,34 @@ const CONFIG = {
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // area links preselect
-  $$(".area__link").forEach(a => a.addEventListener("click", () => {
-    const box = $(`input[name="areas"][value="${a.dataset.area}"]`);
-    if (box) box.checked = true;
+  $$("[data-area]").forEach(a => a.addEventListener("click", () => {
+    a.dataset.area.split("|").forEach(v => {
+      const box = $(`input[name="areas"][value="${v}"]`);
+      if (box) box.checked = true;
+    });
   }));
+
+  // "Other" choices reveal a type-in box
+  const otherBox = name => $(`#${name}Other`);
+  const syncOther = name => {
+    const sel = $(`select[name="${name}"]`);
+    const on = sel ? sel.value === "__other" : !!$(`input[name="${name}"][value="__other"]:checked`);
+    const box = otherBox(name); if (!box) return;
+    const was = !box.hidden; box.hidden = !on;
+    if (on && !was) box.focus();
+    if (!on) box.classList.remove("is-invalid");
+  };
+  ["areas", "homeType", "pets", "musts", "moveDate", "budget", "beds"].forEach(name => {
+    $$(`[name="${name}"]`).forEach(el => el.addEventListener("change", () => {
+      ["areas", "homeType", "pets", "musts", "moveDate", "budget", "beds"].forEach(syncOther);
+    }));
+  });
 
   // "Any" type clears specific picks, and vice versa
   $$('input[name="homeType"]').forEach(box => box.addEventListener("change", () => {
     if (!box.checked) return;
     $$('input[name="homeType"]').forEach(o => { if (o !== box && (box.dataset.any !== undefined || o.dataset.any !== undefined)) o.checked = false; });
+    syncOther("homeType");
   }));
 
   // quiz
@@ -79,6 +98,12 @@ const CONFIG = {
     }
     if (n === 0 && !$$('input[name="areas"]:checked', step).length) msg = msg || "Pick at least one area (or \"Not sure yet\").";
     if (n === 0 && !$$('input[name="homeType"]:checked', step).length) msg = msg || "Pick at least one type of place (or \"Any / Not sure yet\").";
+    for (const box of $$(".other-input", step)) {
+      if (!box.hidden && !box.value.trim()) {
+        box.classList.add("is-invalid");
+        if (!msg) { msg = "Please type your answer in the \"Other\" box."; box.focus(); }
+      } else box.classList.remove("is-invalid");
+    }
     err.textContent = msg;
     return !msg;
   }
@@ -91,13 +116,14 @@ const CONFIG = {
     if (!validate(i)) return;
     const fd = new FormData(form);
     if (fd.get("website")) return; // bot trap
+    const pick = name => fd.getAll(name).map(v => v === "__other" ? `Other: ${(fd.get(name + "_other") || "").trim()}` : v).join(", ");
     const data = {
       timestamp: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }),
       name: fd.get("name"), phone: fd.get("phone"), email: fd.get("email"),
       contactPref: fd.get("contactPref"),
-      areas: fd.getAll("areas").join(", "), moveDate: fd.get("moveDate"), homeType: fd.getAll("homeType").join(", "),
-      budget: fd.get("budget"), beds: fd.get("beds"), pets: fd.get("pets"),
-      musts: fd.getAll("musts").join(", "), notes: fd.get("notes") || "",
+      areas: pick("areas"), moveDate: pick("moveDate"), homeType: pick("homeType"),
+      budget: pick("budget"), beds: pick("beds"), pets: pick("pets"),
+      musts: pick("musts"), notes: fd.get("notes") || "",
       source: document.referrer || "direct"
     };
     submit.disabled = true; submit.textContent = "Sending…";

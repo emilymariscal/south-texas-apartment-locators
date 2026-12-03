@@ -261,3 +261,13 @@ h3{font-size:var(--text-lg);font-weight:600}
   .hero__shade{background:linear-gradient(180deg,oklch(0.16 0.03 245 / .75) 0%,oklch(0.16 0.03 245 / .85) 45%,oklch(0.16 0.03 245 / .95) 100%)}
 }
 @media (max-width:520px){.hero__facts{gap:var(--space-1) var(--space-4);font-size:var(--text-xs)}.hero__lede{font-size:var(--text-sm)}}
+
+/* "Other" type-in boxes */
+.quiz .other-input{margin-top:var(--space-2)}
+.quiz .other-input[hidden]{display:none}
+.quiz .is-invalid{border-color:#b3261e}
+/* also-serving city links */
+.areas__also{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-6)}
+.areas__also-label{font-size:var(--text-sm);font-weight:600;color:var(--color-text-muted);margin-right:var(--space-2)}
+.area__chip{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-full);background:var(--color-surface);border:1px solid var(--color-border);font-size:var(--text-sm);font-weight:500;color:var(--color-text);text-decoration:none}
+.area__chip:hover{border-color:var(--color-primary);color:var(--color-primary)}
