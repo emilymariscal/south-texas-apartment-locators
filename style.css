@@ -271,7 +271,7 @@ h3{font-size:var(--text-lg);font-weight:600}
 .areas__also-label{font-size:var(--text-sm);font-weight:600;color:var(--color-text-muted);margin-right:var(--space-2)}
 .area__chip{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--space-4);border-radius:var(--radius-full);background:var(--color-surface);border:1px solid var(--color-border);font-size:var(--text-sm);font-weight:500;color:var(--color-text);text-decoration:none}
 .area__chip:hover{border-color:var(--color-primary);color:var(--color-primary)}
-.hero__facts li:first-child{flex-basis:100%}
+
 
 /* commercial */
 .commercial{padding-block:clamp(var(--space-16),9vw,var(--space-32))}
@@ -323,3 +323,4 @@ h3{font-size:var(--text-lg);font-weight:600}
 .footer__switch{color:#f6b98a!important;font-weight:600}
 .hero--commercial .hero__img{object-position:65% 50%}
 .choose .eyebrow,.choose__lede{text-align:center;margin-inline:auto;max-width:44rem}
+@media (max-width:520px){.brand__sec{display:none}}
